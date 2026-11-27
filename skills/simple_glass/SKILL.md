@@ -91,6 +91,7 @@ iOSのLiquid Glassに着想を得た、シンプルなガラス質感「Simple G
 - Web / Space / Chrome拡張 → references/web.md（backdrop-filter ベース）
 - UIパーツ別 → references/parts.md（面・角丸・状態の正本）
 - 完成形・品質 → references/quality.md（標準土台／スタイル既定値／状態の完全性／クオリティゲートの正本）
+- 手触り（UXの微差） → references/feel.md（同心角丸／光学揃え／当たり判定44px／等幅数字／動きの抑制。2026-11-27に Make Interfaces Feel Better（Jakub Krehel、MIT）から「UXでjudgeする」基準で取り込み。納品前に feel.md の点検も通す）
 
 ## 読みやすさの正本（2026-11-17 追加）
 

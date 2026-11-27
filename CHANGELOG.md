@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.2.0 (2026-11-27)
+
+- 手触り（UXの微差）を追加（references/feel.md）：同心角丸（外＝内＋パディング）、光学揃え、当たり判定 44px／40px、等幅数字、押下 scale 0.96、transition: all 禁止、アイコンの線幅と状態表現。出典は Make Interfaces Feel Better（Jakub Krehel、MIT License）を本スキルの方針に合わせて翻訳・取捨選択
+- 評価基準を明記：デザインは「AI生成っぽさ」ではなく「UXに即しているか」でjudgeする
+
 ## v1.1.0 (2026-11-17)
 
 - 初回公開
