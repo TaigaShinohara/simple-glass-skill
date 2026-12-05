@@ -1,5 +1,5 @@
 ---
-name: simple-glass
+name: simple-glass-ui-skill
 description: iOSのLiquid Glassに着想を得た、半透明のガラス質感（glassmorphism／frosted glass）をUIに適用し、読みやすさ（コントラスト4.5:1）を保ったまま見た目の完成度を上げる。「Simple Glassで」「Liquid Glass風に」「ガラスっぽく」「透ける感じに」「iOSみたいな質感に」「すりガラス」といった質感の指定があるデザイン・実装・レビューの依頼で使う。対象は Android Compose／iOS SwiftUI／Flutter／Web。何を見せるか・情報設計・色の役割の決め直しは範囲外。
 ---
 

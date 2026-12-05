@@ -21,27 +21,27 @@ iOSの Liquid Glass に着想を得た半透明のガラス質感「Simple Glass
 
 | パス | 内容 |
 | --- | --- |
-| `skills/simple-glass/SKILL.md` | スキル本体（核、進め方、禁止事項、報告フォーマット） |
-| `skills/simple-glass/references/tokens.md` | 数値の正本（面・ふち・光・寸法・色・基準） |
-| `skills/simple-glass/references/quality.md` | 土台、既定値、状態、クオリティゲート、性能の上限 |
-| `skills/simple-glass/references/parts.md` | UIパーツ別レシピ（全25種） |
-| `skills/simple-glass/references/{web,compose,ios,flutter}.md` | プラットフォーム別の実装 |
-| `skills/simple-glass/references/feel.md` | 手触り（同心角丸・当たり判定・動き） |
-| `skills/simple-glass/scripts/contrast.py` | コントラストのゲート検証（標準ライブラリのみ） |
-| `skills/simple-glass/assets/` | 見本 `sample.html` とライト／ダークのスクリーンショット |
-| `skills/simple-glass/skill.yaml` | Muse 用スキル定義 |
-| `skills/simple-glass/agents/openai.yaml` | Codex 用インターフェース定義 |
+| `skills/simple-glass-ui-skill/SKILL.md` | スキル本体（核、進め方、禁止事項、報告フォーマット） |
+| `skills/simple-glass-ui-skill/references/tokens.md` | 数値の正本（面・ふち・光・寸法・色・基準） |
+| `skills/simple-glass-ui-skill/references/quality.md` | 土台、既定値、状態、クオリティゲート、性能の上限 |
+| `skills/simple-glass-ui-skill/references/parts.md` | UIパーツ別レシピ（全25種） |
+| `skills/simple-glass-ui-skill/references/{web,compose,ios,flutter}.md` | プラットフォーム別の実装 |
+| `skills/simple-glass-ui-skill/references/feel.md` | 手触り（同心角丸・当たり判定・動き） |
+| `skills/simple-glass-ui-skill/scripts/contrast.py` | コントラストのゲート検証（標準ライブラリのみ） |
+| `skills/simple-glass-ui-skill/assets/` | 見本 `sample.html` とライト／ダークのスクリーンショット |
+| `skills/simple-glass-ui-skill/skill.yaml` | Muse 用スキル定義 |
+| `skills/simple-glass-ui-skill/agents/openai.yaml` | Codex 用インターフェース定義 |
 
 ## 使い方
 
-Claude Code では、`skills/simple-glass/` を `~/.claude/skills/simple-glass/`（または対象プロジェクトの `.claude/skills/simple-glass/`）に置きます。他のエージェントでは `skills/simple-glass/` を読み込ませます。そのうえで「Simple Glassで」「ガラスっぽく」などと質感を指定して依頼します。
+Claude Code では、`skills/simple-glass-ui-skill/` を `~/.claude/skills/simple-glass-ui-skill/`（または対象プロジェクトの `.claude/skills/simple-glass-ui-skill/`）に置きます。他のエージェントでは `skills/simple-glass-ui-skill/` を読み込ませます。そのうえで「Simple Glassで」「ガラスっぽく」などと質感を指定して依頼します。
 
 コントラストの検証例：
 
 ```bash
-python3 skills/simple-glass/scripts/contrast.py audit --mode dark --paper '#1B1816' \
+python3 skills/simple-glass-ui-skill/scripts/contrast.py audit --mode dark --paper '#1B1816' \
   --blobs '#6B283C,#233A5C,#423619' --text '#F3EDE4' --secondary '#D8CFC2'
-python3 skills/simple-glass/scripts/contrast.py solid --color '#E8527F' --pick
+python3 skills/simple-glass-ui-skill/scripts/contrast.py solid --color '#E8527F' --pick
 ```
 
 ## 実証
