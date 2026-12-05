@@ -1,5 +1,0 @@
-name: "simple_glass"
-title: "Simple Glass"
-description: "Simple Glass（シンプルグラス）：iOSのLiquid Glassに着想を得たガラス質感デザインを、アプリ（Android Compose / iOS / Flutter）とWeb・Spaceに適用するスキル。使うだけで完成形になるよう、標準の土台、半透明のガラス面（飾り／読み物／重ね／入力／ベタの5種）、背景のぼけた光、上辺のスペキュラハイライト、全25種のUIパーツ別レシピ、余白・文字・色配分の既定値、読みやすさの数値基準（コントラスト4.5:1）と納品前のクオリティゲート12項目までを実証済みの数値で正本化している。色の役割は既存のアート方針を保つ。デザインの狙い・情報設計は本スキルの範囲外で、本スキルは見た目の完成度を担保する。"
-category: "Design"
-include_in_prompt: true

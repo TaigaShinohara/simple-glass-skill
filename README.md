@@ -1,38 +1,53 @@
 # Simple Glass Skill
 
-iOSの Liquid Glass に着想を得たガラス質感デザイン「Simple Glass」を、アプリ（Android Compose / iOS / Flutter）と Web に適用するための AI エージェント用スキルです。
-
-「使うだけで完成形になる」ことを目的に、質感のレシピだけでなく、標準の土台・余白／文字／色配分の既定値・全25種のUIパーツ別レシピ・状態の定義・読みやすさの数値基準・納品前のクオリティゲートまでを、実証済みの数値で正本化しています。
+iOSの Liquid Glass に着想を得た半透明のガラス質感「Simple Glass」を、Android Compose／iOS SwiftUI／Flutter／Web に適用するための AI エージェント用スキルです。質感を**数値で再現可能**にし、**読みやすさをコントラスト比で担保**することを目的にしています。
 
 ## 特徴
 
-- **ガラス面は5種だけ**：飾りガラス（白40%／ダーク7%）、読み物ガラス（58%／16%）、重ね面（86%／32%）、入力面（84%／20%）、ベタ。パーツごとに透過度を発明しない
-- **読みやすさが数値で担保される**：本文・補助文字ともコントラスト 4.5:1 以上が最終ゲート。写真の上に重ねる面は「厚さ」で守る
-- **やんわりグラデーション**：全ての面に上→下・同系色のみ・段差は不透明度 約8pt のグラデーションを入れ、平らなベタ塗りの安っぽさを消す
-- **完成形の既定値**：余白スケール（4〜32）、文字は4階層まで、色配分は 地7・ティント2・ベタ1、角丸トークン
-- **クオリティゲート12項目**：適用後に自己点検し、落ちたら直してから納品する運用まで含む
-- **全25種のUIパーツ対応**：カード／リスト行／画像カード／入力欄／スイッチ／ダイアログ／タブバー／FAB／トースト など、面・角丸・状態をパーツ別に規定
+- **ガラス面は5種だけ**：飾り／読み物／重ね／入力／ベタ。パーツごとに透過度を発明しない（数値は `references/tokens.md` に1か所だけ）
+- **読みやすさを機械で検証**：`scripts/contrast.py` が、面×光の最悪値と、役割色ベタ上の文字（上端・下端）を測る。本文・補助 4.5:1 が最終ゲート
+- **ライト／ダークを別設計**：ダークは深い光と墨の下敷きを使い、淡い光を流用して読めなくなる事故を防ぐ
+- **動く見本つき**：`assets/sample.html`（角丸のふちハイライト、入れ子の扱い、アクセシビリティ設定のフォールバック込み）
+- **全25種のUIパーツ**：面・角丸・状態をパーツ別に規定。入れ子のルールも明記
+- **納品前のクオリティゲート12項目**、報告フォーマット、手触り（feel.md）つき
+
+## できないこと・注意
+
+- 色の役割・画面の狙い・情報設計は決めません（アート方針が正本）。
+- 「誰が適用しても同じ見た目」にはなりません。保証するのは質感と可読性の再現性です。
+- Compose／SwiftUI／Flutter のコードは構文確認用の雛形で、実機での検証は未実施です。Web は `assets/sample.html` をヘッドレスChromiumで描画して確認済みです。
 
 ## 構成
 
-| ファイル | 内容 |
+| パス | 内容 |
 | --- | --- |
-| `skills/simple_glass/SKILL.md` | スキル本体（核の4要素、数値の正本、失敗と対処、報告フォーマット） |
-| `skills/simple_glass/references/parts.md` | UIパーツ別レシピ（全25種の面・角丸・状態） |
-| `skills/simple_glass/references/quality.md` | 完成形の正本（標準土台、スタイル既定値、状態の完全性、クオリティゲート） |
-| `skills/simple_glass/references/compose.md` | Android Jetpack Compose 実装レシピ |
-| `skills/simple_glass/references/web.md` | Web / Space 実装レシピ（backdrop-filter） |
-| `skills/simple_glass/skill.yaml` | Muse 用スキル定義 |
-| `skills/simple_glass/agents/openai.yaml` | Codex 用インターフェース定義 |
+| `skills/simple-glass/SKILL.md` | スキル本体（核、進め方、禁止事項、報告フォーマット） |
+| `skills/simple-glass/references/tokens.md` | 数値の正本（面・ふち・光・寸法・色・基準） |
+| `skills/simple-glass/references/quality.md` | 土台、既定値、状態、クオリティゲート、性能の上限 |
+| `skills/simple-glass/references/parts.md` | UIパーツ別レシピ（全25種） |
+| `skills/simple-glass/references/{web,compose,ios,flutter}.md` | プラットフォーム別の実装 |
+| `skills/simple-glass/references/feel.md` | 手触り（同心角丸・当たり判定・動き） |
+| `skills/simple-glass/scripts/contrast.py` | コントラストのゲート検証（標準ライブラリのみ） |
+| `skills/simple-glass/assets/` | 見本 `sample.html` とライト／ダークのスクリーンショット |
+| `skills/simple-glass/skill.yaml` | Muse 用スキル定義 |
+| `skills/simple-glass/agents/openai.yaml` | Codex 用インターフェース定義 |
 
 ## 使い方
 
-スキル対応の AI エージェント（Claude / Codex 等）に `skills/simple_glass/` を読み込ませ、「Simple Glassで」「ガラスっぽく」など質感を指定してデザイン・実装を依頼するだけです。色の役割（何色が主役か）は対象プロジェクトのアート方針が正本で、本スキルは色の役割を決め直しません。
+Claude Code では、`skills/simple-glass/` を `~/.claude/skills/simple-glass/`（または対象プロジェクトの `.claude/skills/simple-glass/`）に置きます。他のエージェントでは `skills/simple-glass/` を読み込ませます。そのうえで「Simple Glassで」「ガラスっぽく」などと質感を指定して依頼します。
+
+コントラストの検証例：
+
+```bash
+python3 skills/simple-glass/scripts/contrast.py audit --mode dark --paper '#1B1816' \
+  --blobs '#6B283C,#233A5C,#423619' --text '#F3EDE4' --secondary '#D8CFC2'
+python3 skills/simple-glass/scripts/contrast.py solid --color '#E8527F' --pick
+```
 
 ## 実証
 
-Androidアプリ「きっかけ」v1.3.0 で全面適用し、実運用で調整を重ねた数値を正本化しています（2026-11-17、v1.1）。
+数値の原型は、Android アプリで全面適用して調整したものです。v1.3 で、ダーク設計・Web のふちハイライト・コントラスト検証を見直し、Web 見本で再確認しました。
 
 ## License
 
-MIT License
+MIT License。`references/feel.md` は Make Interfaces Feel Better（Jakub Krehel、MIT License）の内容を翻訳・取捨選択して取り込んでいます。
