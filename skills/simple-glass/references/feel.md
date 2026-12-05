@@ -1,7 +1,7 @@
 # 手触り（Feel）— UXの微差の正本
 
-> 導入：2026-11-27。評価基準は「AI生成っぽく見えるか」ではなく「UXに即しているか」。
-> 出典：Make Interfaces Feel Better（Jakub Krehel、MIT License、https://github.com/jakubkrehel/make-interfaces-feel-better）の SKILL.md / surfaces.md / animations.md / icons.md / typography.md / performance.md を、本スキル既存方針（アート方針先行・装飾アニメーション禁止）に合わせて翻訳・取捨選択したもの。数値が SKILL.md の数値の正本と食い違う場合は SKILL.md を優先する。
+> 評価軸は見た目の新しさではなく UX（押しやすさ・読みやすさ・動きの分かりやすさ・レイアウトの安定）。
+> 出典：Make Interfaces Feel Better（Jakub Krehel、MIT License、https://github.com/jakubkrehel/make-interfaces-feel-better）の SKILL.md / surfaces.md / animations.md / icons.md / typography.md / performance.md を、本スキルの方針（アート方針先行・動きは抑制）に合わせて翻訳・取捨選択したもの。数値が tokens.md と食い違う場合は tokens.md を優先する。
 
 ## 位置づけ
 
@@ -11,7 +11,7 @@
 
 - 入れ子の角丸は `外側の角丸 ＝ 内側の角丸 ＋ 間のパディング` で計算する。親子で同じ角丸が一番「なんか違う」を作る。
 - パディングが 24px を超える場合は別々の面として扱い、無理に計算式を当てない。
-- Simple Glass のカード角丸（20〜28dp）は外側の値として維持し、内側の要素はこの式で決める。
+- Simple Glass のカード角丸（tokens.md §3）は外側の値として維持し、内側の要素はこの式で決める。ただし角丸トークン外の値が出ても、同心角丸の計算結果を優先してよい（quality.md ゲート9の例外）。
 
 ## 2. 光学揃え（数値ではなく見た目で揃える）
 
@@ -32,7 +32,7 @@
 
 ## 5. 当たり判定
 
-- タッチ／モバイルは 44×44px、密なデスクトップでも 40×40px を最低とする。
+- 最低サイズ：iOS 44×44pt／Android 48×48dp／Web（タッチ）44×44px、密なデスクトップでも 40×40px。
 - 見た目が小さい要素（チェックボックス等）は疑似要素で当たり判定だけ広げる。
 - 隣の要素の当たり判定と重ねない。重なる場合は衝突しない最大まで縮める。
 
@@ -46,7 +46,7 @@
 
 - 押した時の反応は `scale(0.96)`。0.95 未満は大げさで禁止。
 - 状態変化は割り込み可能な transition で。`transition: all` は禁止し、対象プロパティを明示する。
-- 入場の段階演出は低頻度の場面だけ、意味のまとまりごとに約 100ms ずらす。高頻度操作（hover、キー入力、毎回の画面表示）にアニメーションを付けない——「装飾アニメーションは付けない」方針と一致。
+- 入場の段階演出は低頻度の場面だけ、意味のまとまりごとに約 100ms ずらす。高頻度操作（hover、キー入力、毎回の画面表示）にアニメーションを付けない。装飾目的のアニメーションは付けない（意味を伝える動きだけ）。`prefers-reduced-motion` では遷移を無効にする。
 - 退場は入場より柔らかく、小さな translateY ＋ ease-out。
 - アイコンの切り替えは表示／非表示ではなく opacity／scale／blur のクロスフェード。
 - 動きは唯一のフィードバックにしない。色・アイコン・ラベルなど静的な手がかりを必ず併記する。

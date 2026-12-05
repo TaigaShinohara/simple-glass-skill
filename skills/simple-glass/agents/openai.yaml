@@ -1,0 +1,4 @@
+interface:
+  display_name: "Simple Glass"
+  short_description: "iOSのLiquid Glassに着想を得たガラス質感を、読みやすさを保ったまま数値レシピで適用する"
+  default_prompt: "$simple-glass を使って、このUIにSimple Glassを適用して。"
